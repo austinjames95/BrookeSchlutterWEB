@@ -1,0 +1,251 @@
+/* Media page — builds on index.css (colors, header, footer, .placeholder, .section-head, .btn) */
+
+nav a.active {
+    color: var(--cherry);
+}
+
+/* Band rhythm: cream → cream-2 → cream → noir */
+.media-band.alt {
+    background: var(--cream-2);
+}
+.media-band.dark {
+    background: var(--noir);
+    color: var(--cream);
+}
+.media-band.dark .section-head h2 {
+    color: var(--cream);
+}
+.media-band.dark .placeholder {
+    border-color: var(--charcoal);
+}
+
+/* Section head row: title + tabs + outline button (Top Destinations pattern) */
+.media-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-bottom: 28px;
+}
+.media-head .section-head {
+    margin-bottom: 0;
+}
+.tabs {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.tabs button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    font-size: 14px;
+    color: var(--taupe-dark);
+    cursor: pointer;
+}
+.tabs button:hover {
+    color: var(--noir);
+}
+.tabs button[aria-pressed="true"] {
+    color: var(--noir);
+    font-weight: 700;
+    border-bottom-color: var(--cherry);
+}
+.tabs button:focus-visible,
+.btn-outline:focus-visible {
+    outline: 2px solid var(--cherry);
+    outline-offset: 2px;
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--noir);
+    border-radius: 999px;
+    color: var(--noir);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.btn-outline:hover {
+    background: var(--noir);
+    color: var(--cream);
+}
+.media-band.dark .btn-outline {
+    border-color: var(--cream);
+    color: var(--cream);
+}
+.media-band.dark .btn-outline:hover {
+    background: var(--cream);
+    color: var(--noir);
+}
+
+/* Card row — four portrait cards with caption beneath */
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+.card .placeholder {
+    aspect-ratio: 3 / 4;
+    margin-bottom: 12px;
+}
+.card-row.square .card .placeholder {
+    aspect-ratio: 1;
+}
+.card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.card p {
+    font-size: 14px;
+    color: var(--taupe-dark);
+    margin-top: 2px;
+}
+
+/* Highlights — story column, feature media, side clip */
+.hl-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 24px;
+    align-items: stretch;
+}
+.hl-story {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.hl-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.hl-meta .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    flex: none;
+}
+.hl-meta b {
+    display: block;
+    font-size: 16px;
+}
+.hl-meta span,
+.hl-clip p {
+    font-size: 14px;
+    color: var(--taupe);
+}
+.hl-story h3 {
+    font-size: 20px;
+    line-height: 1.25;
+}
+.hl-story p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--taupe);
+    max-width: 60ch;
+}
+.hl-feature {
+    position: relative;
+    min-height: 340px;
+}
+.hl-feature .placeholder {
+    position: absolute;
+    inset: 0;
+}
+.dots {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+}
+.dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cream);
+    opacity: 0.5;
+}
+.dots i:first-child {
+    opacity: 1;
+}
+.hl-clip {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.hl-clip .thumb-wrap {
+    position: relative;
+}
+.hl-clip .placeholder {
+    aspect-ratio: 4 / 3;
+}
+.hl-clip .play {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+}
+.hl-clip .btn-outline {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+@media (max-width: 880px) {
+    /* Cards become a swipeable row, as in the mobile layout */
+    .card-row {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: -24px;
+        padding-inline: 24px;
+        scroll-padding-inline: 24px;
+        scrollbar-width: none;
+    }
+    .card-row .card {
+        flex: 0 0 72%;
+        scroll-snap-align: start;
+    }
+    .hl-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .hl-feature {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+    .media-head .section-head h2 {
+        font-size: 26px;
+    }
+    .tabs {
+        flex-basis: 100%;
+        order: 2;
+    }
+    .media-head .btn-outline {
+        order: 3;
+    }
+}
+
+body {
+    overflow-x: clip;
+}
+.media-head > * {
+    min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-row {
+        scroll-snap-type: none;
+    }
+}

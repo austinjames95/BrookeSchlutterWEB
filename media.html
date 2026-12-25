@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media · Brooke Schlutter Hockey</title>
+    <link rel="stylesheet" href="./src/style/index.css">
+    <link rel="stylesheet" href="./src/style/footer/footer.css">
+    <link rel="stylesheet" href="./src/style/media.css">
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a href="index.html" class="logo" style="text-decoration: none">SCHLUTTER <span class="num">#23</span></a>
+        <nav>
+          <ul>
+            <li><a class="active" href="media.html">Media</a></li>
+            <li><a href="#">Stats</a></li>
+            <li><a href="#">Story</a></li>
+            <li><a href="#">Sponsors</a></li>
+            <li><a class="nav-cta" href="#">Sponsor Me</a></li>
+          </ul>
+        </nav>
+        <div class="hamburger">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Team USA (U-18) -->
+      <section class="media-band" id="team-usa">
+        <div class="container">
+          <div class="media-head">
+            <div class="section-head"><h2>Team USA (U-18)</h2></div>
+            <div class="tabs" role="group" aria-label="Filter Team USA media">
+              <button type="button" aria-pressed="true">All</button>
+              <button type="button" aria-pressed="false">Category</button>
+              <button type="button" aria-pressed="false">Category</button>
+              <button type="button" aria-pressed="false">Category</button>
+            </div>
+            <a class="btn-outline" href="#">View all</a>
+          </div>
+          <div class="card-row">
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Collegiate Hockey -->
+      <section class="media-band alt" id="collegiate">
+        <div class="container">
+          <div class="media-head">
+            <div class="section-head"><h2>Collegiate Hockey</h2></div>
+            <div class="tabs" role="group" aria-label="Filter collegiate media">
+              <button type="button" aria-pressed="true">All</button>
+              <button type="button" aria-pressed="false">Category</button>
+              <button type="button" aria-pressed="false">Category</button>
+              <button type="button" aria-pressed="false">Category</button>
+            </div>
+            <a class="btn-outline" href="#">View all</a>
+          </div>
+          <div class="card-row">
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Card title</h3><p>Subtitle</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Photos -->
+      <section class="media-band" id="photos">
+        <div class="container">
+          <div class="media-head">
+            <div class="section-head"><h2>Photos</h2></div>
+            <div class="tabs" role="group" aria-label="Filter photos">
+              <button type="button" aria-pressed="true">All</button>
+              <button type="button" aria-pressed="false">Category</button>
+              <button type="button" aria-pressed="false">Category</button>
+              <button type="button" aria-pressed="false">Category</button>
+            </div>
+            <a class="btn-outline" href="#">View gallery</a>
+          </div>
+          <div class="card-row square">
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Caption</h3><p>Date</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Caption</h3><p>Date</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Caption</h3><p>Date</p></article>
+            <article class="card"><div class="placeholder"><span>Photo</span></div><h3>Caption</h3><p>Date</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Featured Articles -->
+      <section class="media-band alt" id="articles">
+        <div class="container">
+          <div class="section-head"><h2>Featured Articles</h2></div>
+          <div class="hl-grid">
+            <div class="hl-story">
+              <div class="hl-meta">
+                <div class="avatar"></div>
+                <div><b>Article title</b><span>Event · Date</span></div>
+              </div>
+              <h3>Featured highlight headline</h3>
+              <p>Short description of the featured highlight goes here.</p>
+            </div>
+            <div class="hl-feature">
+              <div class="placeholder"><span>Featured video</span></div>
+              <div class="dots"><i></i><i></i><i></i></div>
+            </div>
+            <div class="hl-clip">
+              <div class="thumb-wrap">
+                <div class="placeholder"><span>Clip</span></div>
+                <div class="play">▶</div>
+              </div>
+              <p>Clip caption</p>
+              <a class="btn-outline" href="#">See more highlights</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer"></footer>
+    <script src="./src/style/footer/footer.js"></script>
+
+    <script>
+      {
+        // Visual tab state only — no filtering until content exists
+        for (const group of document.querySelectorAll('.tabs')) {
+          group.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', b === btn);
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
